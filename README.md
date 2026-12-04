@@ -114,3 +114,31 @@ Uni Task Planner (대학생 과제·시험 일정 관리 웹사이트)
 - [MDN: JavaScript](https://developer.mozilla.org/ko/docs/Web/JavaScript)
 - [MDN: Window.localStorage](https://developer.mozilla.org/ko/docs/Web/API/Window/localStorage)
 - [GitHub Docs: Markdown으로 쓰기](https://docs.github.com/ko/get-started/writing-on-github)
+
+
+### 5주차: 프로그램 구조와 실행 흐름 정리
+현재 index.html 프로토타입을 기준으로 화면, 기능 처리, 데이터 저장의 역할을 나누어 정리했습니다. 이번 기록은 기존 기능의 구조를 설명한 것이며, 새 기능을 추가하거나 실제 사용 테스트를 완료했다고 표시하지 않았습니다.
+
+- 화면: 일정 입력 폼, 상태 필터, 일정 목록
+- 기능 처리: 일정 등록, 완료 표시, 이름 수정, 삭제, 필터, 마감일 정렬
+- 저장: 브라우저 LocalStorage에서 일정 데이터를 읽고 변경 사항 저장
+
+프로그램 구조:
+```text
+[사용자]
+   ↓ 일정 입력 또는 관리 동작
+[index.html 화면: 입력 폼·필터·일정 목록]
+   ↓ JavaScript 이벤트 처리
+[일정 기능: 등록·완료·이름 수정·삭제·정렬]
+   ↕ 일정 데이터 읽기·저장
+[브라우저 LocalStorage]
+```
+
+실행 흐름:
+```text
+페이지 열기 → LocalStorage에서 일정 읽기 → 일정 목록 표시
+                                           ↓
+사용자 동작 대기 ← 화면 다시 표시 ← 변경 내용을 LocalStorage에 저장
+      ↓
+일정 등록·완료 변경·이름 수정·삭제·필터 선택
+```
